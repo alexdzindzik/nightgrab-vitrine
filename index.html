@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NightGrab: cole o link, o NightGrab pega pra você</title>
 <meta name="claude:search" content="Página de apresentação de um app para baixar vídeo e áudio, com prints do computador e do celular, recursos e comparação entre plano grátis e PRO. Estilo página de produto escura, em teal e violeta.">
-<meta name="description" content="NightGrab baixa vídeo e áudio do YouTube, X e outros sites, no Windows e no Android. Em breve.">
+<meta name="description" content="NightGrab baixa vídeo e áudio do YouTube, X e outros sites, no Windows e no Android. Grátis até 720p; PRO por R$ 5,99, pagamento único.">
 <link rel="icon" href="imagens/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +40,7 @@
   }
   img { max-width: 100%; display: block; }
   .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  section[id] { scroll-margin-top: 72px; }
   .largura { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
   /* Topo */
@@ -124,6 +125,19 @@
   .plano li.nao { color: #5d6879; }
   .plano li.nao::before { content: "×"; color: #5d6879; }
 
+  .plano .preco { margin: 22px 0 16px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .plano .preco b { font-size: 34px; letter-spacing: -.02em; }
+  .plano .preco span { color: var(--suave); font-size: 14px; }
+  .btn.pro { width: 100%; background: linear-gradient(90deg, var(--pro), #ff8a3d); color: #2a1700; border: 0; box-shadow: 0 10px 34px rgba(255,181,71,.22); }
+  .passos { margin: 18px 0 0; padding-left: 20px; color: var(--suave); font-size: 14px; }
+  .plano .passos li { padding: 3px 0 3px 4px; font-size: 14px; }
+  .plano .passos li::before { content: none; }
+  .downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .downloads .card h3 { font-size: 22px; margin-bottom: 8px; }
+  .downloads .card .btn { margin: 18px 0 14px; }
+  .downloads .nota { font-size: 13px; }
+  .conferir { color: var(--suave); font-size: 14px; margin-top: 22px; }
+  .conferir a { color: var(--teal); }
   .aviso { text-align: center; padding: 70px 24px; }
   .aviso .caixa { max-width: 720px; margin: 0 auto; background: linear-gradient(135deg, rgba(0,229,199,.08), rgba(139,124,255,.1)); border: 1px solid var(--borda); border-radius: 26px; padding: 44px 28px; }
   .aviso p { color: var(--suave); margin: 0 auto 24px; max-width: 520px; }
@@ -136,7 +150,7 @@
     .hero { grid-template-columns: 1fr; padding-top: 44px; gap: 28px; text-align: left; }
     .hero-icone { order: -1; justify-items: start; }
     .hero-icone img { width: 120px; border-radius: 28px; }
-    .galeria-pc, .planos, .recursos { grid-template-columns: 1fr; }
+    .galeria-pc, .planos, .recursos, .downloads { grid-template-columns: 1fr; }
     .celulares { grid-template-columns: 1fr 1fr; }
     .celulares .celular:nth-child(3) { display: none; }
     section { padding: 48px 0; }
@@ -152,6 +166,7 @@
       <a href="#telas">Telas</a>
       <a href="#recursos">Recursos</a>
       <a href="#planos">Grátis x PRO</a>
+      <a href="#baixar">Baixar</a>
     </nav>
   </div>
 </header>
@@ -159,12 +174,12 @@
 <main>
   <div class="largura hero">
     <div>
-      <span class="selo mono"><i></i>em desenvolvimento · Windows e Android</span>
+      <span class="selo mono"><i></i>versão 0.6.0 · Windows e Android</span>
       <h1>Cole o link.<br>O NightGrab <em>pega pra você.</em></h1>
       <p class="lead">Baixe vídeo e áudio do YouTube, do X e de outros sites, na qualidade que você escolher. Tudo na tela principal, sem menus escondidos.</p>
       <div class="botoes">
-        <a class="btn principal" href="#telas">Ver as telas</a>
-        <a class="btn" href="#planos">Grátis x PRO</a>
+        <a class="btn principal" href="#baixar">Baixar grátis</a>
+        <a class="btn" href="#pro">PRO por R$ 5,99</a>
       </div>
       <p class="plataformas">Feito em Rust · <span>Windows</span> e <span>Android</span></p>
     </div>
@@ -229,7 +244,7 @@
     <div class="largura">
       <div class="rotulo">Planos</div>
       <h2>Grátis resolve. PRO voa.</h2>
-      <p class="sub">O essencial é grátis para sempre. O PRO é uma licença vitalícia com 1 ano de atualizações. Preço a definir.</p>
+      <p class="sub">O essencial é grátis para sempre. O PRO custa R$ 5,99, pagamento único: licença vitalícia com 1 ano de atualizações.</p>
       <div class="planos">
         <div class="plano">
           <h3>Grátis</h3>
@@ -243,7 +258,7 @@
             <li class="nao">Cortar trecho e legendas</li>
           </ul>
         </div>
-        <div class="plano pro">
+        <div class="plano pro" id="pro">
           <h3>NightGrab <span class="tag-pro">PRO</span></h3>
           <p class="desc">Para quem baixa todo dia.</p>
           <ul>
@@ -251,20 +266,41 @@
             <li>Qualidade máxima e original (1080p, 4K)</li>
             <li>Velocidade máxima, sem espera</li>
             <li>Cortar trecho e baixar legendas</li>
-            <li>Sem anúncios</li>
           </ul>
+          <div class="preco"><b>R$ 5,99</b><span>pagamento único · Pix ou cartão</span></div>
+          <a class="btn pro" href="https://mpago.la/2vq5vKH" target="_blank" rel="noopener">Comprar o PRO</a>
+          <ol class="passos">
+            <li>Pague pelo Mercado Pago, com Pix ou cartão.</li>
+            <li>A chave <span class="mono">NGPRO-…</span> chega no e-mail da compra em até 24 horas.</li>
+            <li>No NightGrab, vá em Configurações, cole a chave e toque em Ativar.</li>
+          </ol>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="aviso">
-    <div class="caixa">
-      <div class="rotulo">Em breve</div>
-      <h2>Ainda não está à venda</h2>
-      <p>O NightGrab está em testes no Windows e no Android. Esta página é só uma apresentação: o app e o código não estão disponíveis para baixar.</p>
+  <section id="baixar">
+    <div class="largura">
+      <div class="rotulo">Baixar</div>
+      <h2>Baixe o NightGrab</h2>
+      <p class="sub">Grátis até 720p, para sempre. Para liberar o resto, é só ativar o PRO dentro do app.</p>
+      <div class="downloads">
+        <div class="card">
+          <h3>Windows</h3>
+          <p>Windows 10 e 11, 64 bits. Descompacte o zip e abra o <span class="mono">NightGrab.exe</span>.</p>
+          <a class="btn principal" href="https://github.com/alexdzindzik/nightgrab-downloads/releases/latest/download/NightGrab-windows.zip">Baixar para Windows</a>
+          <p class="nota">Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. O aviso aparece porque o app ainda é novo.</p>
+        </div>
+        <div class="card">
+          <h3>Android</h3>
+          <p>Android 8 ou mais novo. Baixe o APK no celular e toque nele para instalar.</p>
+          <a class="btn principal" href="https://github.com/alexdzindzik/nightgrab-downloads/releases/latest/download/NightGrab.apk">Baixar para Android</a>
+          <p class="nota">O celular vai pedir para permitir instalar apps desta fonte (o navegador ou o app Arquivos). Permita só para instalar o NightGrab.</p>
+        </div>
+      </div>
+      <p class="conferir">Quer conferir o arquivo? Os códigos SHA-256 de cada versão ficam na <a href="https://github.com/alexdzindzik/nightgrab-downloads/releases/latest">página da versão</a>.</p>
     </div>
-  </div>
+  </section>
 </main>
 
 <footer>

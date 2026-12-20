@@ -16,8 +16,9 @@
   <a href="#grátis-x-pro">Grátis x PRO</a>
 </p>
 
-> **Em desenvolvimento.** Este repositório é só uma vitrine: aqui não tem o código nem o
-> app para baixar. O NightGrab ainda está em testes e não está à venda.
+> **Baixe o NightGrab** para Windows e Android na
+> [página de downloads](https://github.com/alexdzindzik/nightgrab-downloads/releases/latest).
+> Este repositório é só uma vitrine: o código do NightGrab não é público.
 
 ## Telas
 
@@ -70,7 +71,7 @@ Por baixo, o NightGrab usa o [yt-dlp](https://github.com/yt-dlp/yt-dlp) e o
 | Cortar trecho e baixar legendas | | ✓ |
 | Sem anúncios | | ✓ |
 
-O PRO é uma licença vitalícia com 1 ano de atualizações. Preço a definir.
+O PRO é uma licença vitalícia com 1 ano de atualizações. Custa R$ 5,99, pagamento único.
 
 ---
 
