@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NightGrab para Windows (PC)</title>
+<meta name="description" content="O NightGrab também tem versão para Windows (PC): cole o link e baixe vídeo ou só o áudio, na qualidade que você escolher.">
+<link rel="icon" href="imagens/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: #05070b;
+    --painel: #0b1018;
+    --borda: #1c2533;
+    --texto: #e8edf5;
+    --suave: #8b97ab;
+    --teal: #00e5c7;
+    --violeta: #8b7cff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Sora", system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(700px 420px at 12% -5%, rgba(0,229,199,.16), transparent 70%),
+      radial-gradient(640px 420px at 95% 10%, rgba(139,124,255,.14), transparent 70%);
+  }
+  img { max-width: 100%; display: block; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  section[id] { scroll-margin-top: 72px; }
+  .largura { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Topo */
+  header.barra {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(12px);
+    background: rgba(5,7,11,.72);
+    border-bottom: 1px solid var(--borda);
+  }
+  header.barra .largura { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; color: var(--texto); }
+  .marca img { width: 34px; height: 34px; border-radius: 9px; }
+  .marca b { color: var(--teal); font-weight: 700; }
+  nav a { color: var(--suave); text-decoration: none; font-size: 14px; margin-left: 22px; }
+  nav a:hover { color: var(--texto); }
+
+  /* Hero */
+  .hero { padding: 72px 24px 40px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .selo {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--borda); border-radius: 999px;
+    padding: 6px 14px; font-size: 13px; color: var(--suave);
+  }
+  .selo i { width: 8px; height: 8px; border-radius: 50%; background: #2fe08a; box-shadow: 0 0 10px #2fe08a; }
+  h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; letter-spacing: -.03em; margin: 22px 0 18px; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--teal); }
+  .hero p.lead { color: var(--suave); font-size: 18px; max-width: 520px; margin: 0 0 28px; }
+  .botoes { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 50px; padding: 0 26px; border-radius: 14px;
+    font-weight: 700; font-size: 15px; text-decoration: none; border: 1px solid var(--borda); color: var(--texto);
+  }
+  .btn.principal { background: linear-gradient(90deg, var(--teal), #5fd0ff); color: #03211d; border: 0; box-shadow: 0 10px 34px rgba(0,229,199,.28); }
+  .plataformas { margin-top: 26px; font-size: 13px; color: var(--suave); }
+  .plataformas span { color: var(--texto); }
+  .hero-icone { position: relative; display: grid; place-items: center; }
+  .hero-icone img { width: min(340px, 80%); border-radius: 64px; box-shadow: 0 30px 90px rgba(139,124,255,.35), 0 0 0 1px var(--borda); }
+
+  /* Seções */
+  section { padding: 64px 0; }
+  .rotulo { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); font-weight: 600; }
+  h2 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.02em; margin: 10px 0 14px; line-height: 1.15; }
+  .sub { color: var(--suave); max-width: 640px; margin: 0 0 36px; }
+
+  .moldura {
+    border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--borda);
+    box-shadow: 0 24px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.02);
+    background: var(--painel);
+  }
+  .janela-pc .topo { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid var(--borda); }
+  .janela-pc .topo i { width: 11px; height: 11px; border-radius: 50%; background: #263042; }
+  .vitrine-pc { margin-top: 8px; }
+
+  .galeria-pc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  figure { margin: 0; }
+  figcaption { color: var(--suave); font-size: 14px; margin-top: 12px; }
+
+  .celulares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; }
+  .celular { border-radius: 34px; padding: 10px; background: #0d131d; border: 1px solid var(--borda); box-shadow: 0 24px 70px rgba(0,0,0,.55); }
+  .celular img { border-radius: 26px; aspect-ratio: 9 / 20; object-fit: cover; object-position: top; width: 100%; }
+
+  .recursos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--painel); border: 1px solid var(--borda); border-radius: 18px; padding: 24px; }
+  .card .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(0,229,199,.1); color: var(--teal); margin-bottom: 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--suave); font-size: 14px; }
+
+  .sites { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .sites span { border: 1px solid var(--borda); background: var(--painel); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; }
+
+
+
+  footer { border-top: 1px solid var(--borda); padding: 28px 0 40px; color: var(--suave); font-size: 13px; }
+  footer .largura { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 44px; gap: 28px; text-align: left; }
+    .hero-icone { order: -1; justify-items: start; }
+    .hero-icone img { width: 120px; border-radius: 28px; }
+    .celulares { grid-template-columns: 1fr 1fr; }
+    .celulares .celular:nth-child(3) { display: none; }
+    section { padding: 48px 0; }
+  }
+</style>
+<style>
+  .pc-unica .hero { grid-template-columns: 1fr; padding-bottom: 8px; }
+  .pc-unica .lead { max-width: 640px; }
+  .requisitos { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .requisitos li { padding-left: 28px; position: relative; color: var(--suave); font-size: 15px; }
+  .requisitos li::before { content: "✓"; position: absolute; left: 4px; color: #2fe08a; font-weight: 700; }
+  .card.windows { max-width: 640px; }
+  </style>
+</head>
+<body class="pc-unica">
+
+<header class="barra">
+  <div class="largura">
+    <a class="marca" href="#"><img src="imagens/icone.png" alt=""><span>Night<b>Grab</b></span></a>
+    <nav>
+      <a href="#tela">Tela</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#windows">Windows</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="largura hero">
+    <div>
+      <span class="selo mono"><i></i>Windows 10 e 11 · 64 bits</span>
+      <h1>O NightGrab<br>também roda <em>no PC.</em></h1>
+      <p class="lead">A mesma ideia do app do celular, numa janela maior: cole o link, escolha o formato e a qualidade, e acompanhe a fila de downloads.</p>
+      <div class="botoes">
+        <a class="btn principal" href="#windows">Ver a versão para Windows</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="tela">
+    <div class="largura">
+      <div class="rotulo">No computador</div>
+      <h2>Uma tela só para baixar</h2>
+      <p class="sub">Cole o link e o NightGrab reconhece o site, mostra a prévia e as qualidades que o vídeo tem.</p>
+      <div class="moldura janela-pc vitrine-pc">
+        <div class="topo"><i></i><i></i><i></i></div>
+        <img src="imagens/pc-limpo-baixar.webp" alt="Tela Baixar do NightGrab no Windows, com a prévia de um vídeo" loading="lazy">
+      </div>
+      <figure style="margin-top:24px;max-width:946px">
+        <div class="moldura"><img src="imagens/pc-limpo-opcoes.webp" alt="Escolha de formato, qualidade, legendas e corte de trecho" loading="lazy"></div>
+        <figcaption>MP4 ou só o áudio, da qualidade mais leve até a original. Só aparecem as que o vídeo tem.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="recursos">
+    <div class="largura">
+      <div class="rotulo">Recursos</div>
+      <h2>O que ele faz no PC</h2>
+      <p class="sub">Por baixo, o NightGrab usa o yt-dlp e o ffmpeg, sem você precisar abrir um terminal.</p>
+      <div class="recursos">
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></div><h3>Cole e baixe</h3><p>Título, miniatura, duração e tamanho aparecem antes de baixar.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg></div><h3>Fila de downloads</h3><p>Vários ao mesmo tempo, com pausa, retomada e a velocidade de cada um.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div><h3>Histórico</h3><p>Tudo que já baixou, com botões para abrir o arquivo ou a pasta.</p></div>
+      </div>
+      <div class="sites">
+        <span>X / Twitter</span><span>TikTok</span><span>Instagram</span><span>Facebook</span><span>Reddit</span><span>Twitch</span><span>Vimeo</span><span>Pinterest</span><span>Dailymotion</span><span>Archive.org</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="windows">
+    <div class="largura">
+      <div class="rotulo">Windows</div>
+      <h2>NightGrab para Windows</h2>
+      <div class="card windows">
+        <ul class="requisitos">
+          <li>Windows 10 ou 11, 64 bits</li>
+          <li>Roda direto do <span class="mono">NightGrab.exe</span>, sem instalar nada à parte.</li>
+          <li>Os vídeos vão para a pasta Downloads, ou para a pasta que você escolher.</li>
+        </ul>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="largura">
+    <span>© 2026 NightGrab</span>
+    <span>Use para baixar o seu próprio conteúdo, material licenciado ou de domínio público.</span>
+  </div>
+</footer>
+
+</body>
+</html>
