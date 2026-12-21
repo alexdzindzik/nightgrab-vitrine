@@ -37,13 +37,15 @@ tem. Escolha MP4 ou só o áudio e pronto.
 O app já vem com tudo dentro, sem nada para instalar à parte. E tem recursos que a versão
 para Windows não tem:
 
-- **Fotos de posts:** posts só de fotos do Instagram, X, TikTok, Reddit e Pinterest. O
-  carrossel inteiro vem de uma vez, cada foto no tamanho original.
-- **Conta do Instagram:** para posts que pedem login. Você entra pela página do próprio
+- **Fotos de posts:** Instagram, X, TikTok, Reddit, Pinterest, Bluesky, Imgur e outros,
+  sem login. Veja o post em grade, baixe o carrossel inteiro ou escolha só as fotos que
+  quer, no tamanho original.
+- **Conta do Instagram:** só para os posts que pedem login. Você entra pela página do próprio
   Instagram; o app nunca vê a senha e guarda a sessão cifrada. Sair apaga tudo.
 - **Escolha a pasta:** salve em `Download/NightGrab` ou em qualquer pasta que escolher no
   seletor do próprio Android.
-- **Compartilhar:** mande o que baixou direto para o WhatsApp, o Telegram ou outro app.
+- **Compartilhar:** mande o que baixou direto para o WhatsApp, o Telegram ou outro app. Num
+  post de fotos, vão todas de uma vez.
 - **Direto na galeria:** cada vídeo e foto aparece na galeria assim que termina.
 
 <p align="center">
