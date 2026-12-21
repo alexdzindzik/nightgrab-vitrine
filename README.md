@@ -38,8 +38,8 @@ O app já vem com tudo dentro, sem nada para instalar à parte. E tem recursos q
 para Windows não tem:
 
 - **Fotos de posts:** Instagram, X, TikTok, Reddit, Pinterest, Bluesky, Imgur e outros,
-  sem login. Veja o post em grade, baixe o carrossel inteiro ou escolha só as fotos que
-  quer, no tamanho original.
+  a maioria sem login (alguns posts do Reddit pedem conta). Veja o post em grade,
+  baixe o carrossel inteiro ou escolha só as fotos que quer, no tamanho original.
 - **Conta do Instagram:** só para os posts que pedem login. Você entra pela página do próprio
   Instagram; o app nunca vê a senha e guarda a sessão cifrada. Sair apaga tudo.
 - **Escolha a pasta:** salve em `Download/NightGrab` ou em qualquer pasta que escolher no
