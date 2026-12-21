@@ -101,6 +101,7 @@
   figcaption { color: var(--suave); font-size: 14px; margin-top: 12px; }
 
   .opcoes-pc { margin-top: 24px; }
+  .recursos.so-pc { margin-top: 36px; }
   .recursos.so-android { margin-top: 36px; grid-template-columns: repeat(6, 1fr); }
   .so-android .card { grid-column: span 2; }
   .so-android .card:nth-child(n+4) { grid-column: span 3; }
@@ -152,6 +153,7 @@
     <nav>
       <a href="#telas">Telas</a>
       <a href="#recursos">Recursos</a>
+      <a href="#pc">Só no PC</a>
       <a href="#android">Só no Android</a>
       <a href="#baixar">Baixar</a>
     </nav>
@@ -161,7 +163,7 @@
 <main>
   <div class="largura hero">
     <div>
-      <span class="selo mono"><i></i>versão 0.9.0 · Windows e Android</span>
+      <span class="selo mono"><i></i>versão 0.10.0 · Windows e Android</span>
       <h1>Cole o link.<br>O NightGrab <em>pega pra você.</em></h1>
       <p class="lead">Baixe vídeo e áudio do YouTube, do X e de outros sites, na qualidade que você escolher. No Android, fotos também. Tudo na tela principal, sem menus escondidos.</p>
       <div class="botoes">
@@ -183,9 +185,25 @@
         <img src="imagens/pc-limpo-baixar.webp" width="1280" height="820" alt="Tela Baixar do NightGrab no Windows, com a prévia de um vídeo" loading="lazy">
       </div>
       <figure class="opcoes-pc">
-        <div class="moldura"><img src="imagens/pc-limpo-opcoes.webp" width="946" height="282" alt="Formato, qualidade e extras na tela Baixar" loading="lazy"></div>
-        <figcaption>MP4 ou só o áudio, de 360p até a qualidade original, com legendas e corte de trecho. Só aparecem as qualidades que o vídeo tem.</figcaption>
+        <div class="moldura"><img src="imagens/pc-limpo-opcoes.webp" width="932" height="186" alt="Formato, qualidade e extras na tela Baixar" loading="lazy"></div>
+        <figcaption>MP4 ou só o áudio, de 360p até a qualidade original, com legendas, corte de trecho e os extras do PC. Só aparecem as qualidades que o vídeo tem.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section id="pc">
+    <div class="largura">
+      <div class="rotulo">Só no PC</div>
+      <h2>No computador, ferramentas a mais</h2>
+      <p class="sub">A versão para Windows tem recursos que o celular não tem, todos na tela principal ou nas Configurações.</p>
+      <div class="recursos so-pc">
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-4-4-8 8"/></svg></div><h3>Capa e sem patrocínio</h3><p>Põe a capa, o título e os capítulos dentro do arquivo e corta os trechos de patrocinador dos vídeos do YouTube.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4z"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></div><h3>Compatível H.264</h3><p>Converte para H.264 e AAC só quando precisa, para o vídeo abrir no WhatsApp, em editores e em TVs antigas.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>MP3, FLAC ou WAV</h3><p>No só áudio, escolha MP3 ou um formato sem perda, FLAC ou WAV.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></div><h3>Lote</h3><p>Cole vários links de uma vez ou arraste um arquivo .txt, e todos vão para a fila.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="14" r="1"/><circle cx="15" cy="9" r="1"/></svg></div><h3>Cookies do navegador</h3><p>Usa a sua conta do Chrome, Edge, Brave ou Firefox para vídeos com restrição de idade e posts que pedem login.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div><h3>Auto-colar e ao terminar</h3><p>Copiou um link, ele já aparece no campo. Quando a fila acaba, o NightGrab pode abrir a pasta ou desligar o PC.</p></div>
+      </div>
     </div>
   </section>
 
@@ -217,7 +235,7 @@
       <div class="recursos">
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></div><h3>Cole e baixe</h3><p>O link é reconhecido na hora, com título, miniatura, duração e tamanho antes de baixar.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15V9l3 3 3-3v6"/><path d="M16 9v6"/></svg></div><h3>Qualidade na sua mão</h3><p>360p, 480p, 720p, 1080p, 1440p, 4K e Original, sem converter à toa e sem perder qualidade.</p></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Vídeo ou só áudio</h3><p>MP4 para assistir em qualquer lugar ou MP3 com o melhor áudio disponível.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Vídeo ou só áudio</h3><p>MP4 para assistir em qualquer lugar ou MP3 com o melhor áudio disponível. No PC, também FLAC e WAV.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg></div><h3>Fila de downloads</h3><p>Pausar, retomar de onde parou e acompanhar a velocidade de cada um.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div><h3>Histórico</h3><p>Tudo que já baixou, com botões para abrir, mostrar na pasta e compartilhar.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8"/><path d="M8 12h5"/></svg></div><h3>Em português</h3><p>Até as mensagens de erro dizem o que aconteceu e o que fazer.</p></div>

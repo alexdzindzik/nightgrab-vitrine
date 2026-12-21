@@ -14,6 +14,7 @@
   <a href="https://alexdzindzik.github.io/nightgrab-vitrine/">Página do NightGrab</a> ·
   <a href="#telas">Telas</a> ·
   <a href="#recursos">Recursos</a> ·
+  <a href="#só-no-pc">Só no PC</a> ·
   <a href="#só-no-android">Só no Android</a>
 </p>
 
@@ -31,6 +32,21 @@ tem. Escolha MP4 ou só o áudio e pronto.
 ![Tela Baixar do NightGrab no Windows](imagens/pc-limpo-baixar.webp)
 
 ![Formato, qualidade e extras](imagens/pc-limpo-opcoes.webp)
+
+## Só no PC
+
+A versão para Windows tem recursos que o celular não tem:
+
+- **Capa e sem patrocínio:** põe a capa, o título e os capítulos dentro do arquivo e corta
+  os trechos de patrocinador dos vídeos do YouTube.
+- **Compatível H.264:** converte para H.264 e AAC só quando precisa, para o vídeo abrir no
+  WhatsApp, em editores e em TVs antigas.
+- **MP3, FLAC ou WAV:** no só áudio, escolha MP3 ou um formato sem perda.
+- **Lote:** cole vários links de uma vez ou arraste um arquivo `.txt`.
+- **Cookies do navegador:** usa a sua conta do Chrome, Edge, Brave ou Firefox para vídeos com
+  restrição de idade e posts que pedem login.
+- **Auto-colar e ao terminar:** copiou um link, ele já aparece no campo. Quando a fila acaba,
+  o NightGrab pode abrir a pasta ou desligar o PC.
 
 ## Só no Android
 
@@ -59,6 +75,7 @@ para Windows não tem:
 - **Cole e baixe:** o link é reconhecido na hora, com título, miniatura, duração e tamanho.
 - **Qualidade na sua mão:** 360p, 480p, 720p, 1080p, 1440p, 4K e Original, sem perder qualidade.
 - **Vídeo ou só áudio:** MP4 para assistir em qualquer lugar ou MP3 com o melhor áudio disponível.
+  No PC, também FLAC e WAV.
 - **Fila de downloads:** pausar, retomar de onde parou e acompanhar a velocidade de cada um.
 - **Histórico:** tudo que já baixou, com botões para abrir, mostrar na pasta e compartilhar.
 - **Em português:** até as mensagens de erro dizem o que aconteceu e o que fazer.
