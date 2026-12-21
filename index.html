@@ -38,7 +38,7 @@
       radial-gradient(700px 420px at 12% -5%, rgba(0,229,199,.16), transparent 70%),
       radial-gradient(640px 420px at 95% 10%, rgba(139,124,255,.14), transparent 70%);
   }
-  img { max-width: 100%; display: block; }
+  img { max-width: 100%; height: auto; display: block; }
   .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
   section[id] { scroll-margin-top: 72px; }
   .largura { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -101,7 +101,7 @@
   figcaption { color: var(--suave); font-size: 14px; margin-top: 12px; }
 
   .opcoes-pc { margin-top: 24px; }
-  .so-android { margin-top: 36px; grid-template-columns: repeat(6, 1fr); }
+  .recursos.so-android { margin-top: 36px; grid-template-columns: repeat(6, 1fr); }
   .so-android .card { grid-column: span 2; }
   .so-android .card:nth-child(n+4) { grid-column: span 3; }
   .celulares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; }
@@ -136,6 +136,7 @@
     .hero-icone { order: -1; justify-items: start; }
     .hero-icone img { width: 120px; border-radius: 28px; }
     .recursos, .downloads { grid-template-columns: 1fr; }
+    .recursos.so-android { grid-template-columns: 1fr; }
     .so-android .card, .so-android .card:nth-child(n+4) { grid-column: auto; }
     .celulares { grid-template-columns: 1fr 1fr; }
     .celulares .celular:nth-child(3) { display: none; }
@@ -179,10 +180,10 @@
       <p class="sub">Cole o link e o NightGrab reconhece o site, mostra a prévia do vídeo e as qualidades que ele tem. Escolha MP4 ou só o áudio e pronto.</p>
       <div class="moldura janela-pc vitrine-pc">
         <div class="topo"><i></i><i></i><i></i></div>
-        <img src="imagens/pc-limpo-baixar.webp" alt="Tela Baixar do NightGrab no Windows, com a prévia de um vídeo" loading="lazy">
+        <img src="imagens/pc-limpo-baixar.webp" width="1280" height="820" alt="Tela Baixar do NightGrab no Windows, com a prévia de um vídeo" loading="lazy">
       </div>
       <figure class="opcoes-pc">
-        <div class="moldura"><img src="imagens/pc-limpo-opcoes.webp" alt="Formato, qualidade e extras na tela Baixar" loading="lazy"></div>
+        <div class="moldura"><img src="imagens/pc-limpo-opcoes.webp" width="946" height="282" alt="Formato, qualidade e extras na tela Baixar" loading="lazy"></div>
         <figcaption>MP4 ou só o áudio, de 360p até a qualidade original, com legendas e corte de trecho. Só aparecem as qualidades que o vídeo tem.</figcaption>
       </figure>
     </div>
@@ -258,5 +259,12 @@
   </div>
 </footer>
 
+<script>
+  // Links antigos (#pro e #planos, da época do PRO) levam para a seção de baixar.
+  if (location.hash === "#pro" || location.hash === "#planos") {
+    history.replaceState(null, "", location.pathname + "#baixar");
+    document.getElementById("baixar").scrollIntoView();
+  }
+</script>
 </body>
 </html>
