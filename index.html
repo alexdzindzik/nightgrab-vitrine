@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NightGrab: cole o link, o NightGrab pega pra você</title>
-<meta name="claude:search" content="Página de apresentação de um app para baixar vídeo e áudio, com prints do computador e do celular, recursos e comparação entre plano grátis e PRO. Estilo página de produto escura, em teal e violeta.">
-<meta name="description" content="NightGrab baixa vídeo e áudio do YouTube, X e outros sites, no Windows e no Android. Grátis até 720p; PRO por R$ 5,99, pagamento único.">
+<meta name="claude:search" content="Página de apresentação de um app para baixar vídeo e áudio, com prints do computador e do celular, recursos e os recursos que só existem no Android. Estilo página de produto escura, em teal e violeta.">
+<meta name="description" content="NightGrab baixa vídeo e áudio do YouTube, X e outros sites, no Windows e no Android. No Android, baixa também fotos de posts. Grátis, sem cadastro.">
 <link rel="icon" href="imagens/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,6 +100,10 @@
   figure { margin: 0; }
   figcaption { color: var(--suave); font-size: 14px; margin-top: 12px; }
 
+  .opcoes-pc { margin-top: 24px; }
+  .so-android { margin-top: 36px; grid-template-columns: repeat(6, 1fr); }
+  .so-android .card { grid-column: span 2; }
+  .so-android .card:nth-child(n+4) { grid-column: span 3; }
   .celulares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; }
   .celular { border-radius: 34px; padding: 10px; background: #0d131d; border: 1px solid var(--borda); box-shadow: 0 24px 70px rgba(0,0,0,.55); }
   .celular img { border-radius: 26px; aspect-ratio: 9 / 20; object-fit: cover; object-position: top; width: 100%; }
@@ -113,25 +117,6 @@
   .sites { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
   .sites span { border: 1px solid var(--borda); background: var(--painel); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; }
 
-  .planos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .plano { background: var(--painel); border: 1px solid var(--borda); border-radius: 22px; padding: 30px; }
-  .plano.pro { border-color: rgba(255,181,71,.45); box-shadow: 0 0 60px rgba(255,181,71,.08); }
-  .plano h3 { margin: 0; font-size: 22px; display: flex; align-items: center; gap: 10px; }
-  .tag-pro { background: var(--pro); color: #2a1700; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; letter-spacing: .05em; }
-  .plano .desc { color: var(--suave); font-size: 14px; margin: 6px 0 20px; }
-  .plano ul { list-style: none; padding: 0; margin: 0; }
-  .plano li { padding: 8px 0 8px 30px; position: relative; font-size: 15px; }
-  .plano li::before { content: "✓"; position: absolute; left: 4px; color: #2fe08a; font-weight: 700; }
-  .plano li.nao { color: #5d6879; }
-  .plano li.nao::before { content: "×"; color: #5d6879; }
-
-  .plano .preco { margin: 22px 0 16px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .plano .preco b { font-size: 34px; letter-spacing: -.02em; }
-  .plano .preco span { color: var(--suave); font-size: 14px; }
-  .btn.pro { width: 100%; background: linear-gradient(90deg, var(--pro), #ff8a3d); color: #2a1700; border: 0; box-shadow: 0 10px 34px rgba(255,181,71,.22); }
-  .passos { margin: 18px 0 0; padding-left: 20px; color: var(--suave); font-size: 14px; }
-  .plano .passos li { padding: 3px 0 3px 4px; font-size: 14px; }
-  .plano .passos li::before { content: none; }
   .downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   .downloads .card h3 { font-size: 22px; margin-bottom: 8px; }
   .downloads .card .btn { margin: 18px 0 14px; }
@@ -150,7 +135,8 @@
     .hero { grid-template-columns: 1fr; padding-top: 44px; gap: 28px; text-align: left; }
     .hero-icone { order: -1; justify-items: start; }
     .hero-icone img { width: 120px; border-radius: 28px; }
-    .galeria-pc, .planos, .recursos, .downloads { grid-template-columns: 1fr; }
+    .recursos, .downloads { grid-template-columns: 1fr; }
+    .so-android .card, .so-android .card:nth-child(n+4) { grid-column: auto; }
     .celulares { grid-template-columns: 1fr 1fr; }
     .celulares .celular:nth-child(3) { display: none; }
     section { padding: 48px 0; }
@@ -165,7 +151,7 @@
     <nav>
       <a href="#telas">Telas</a>
       <a href="#recursos">Recursos</a>
-      <a href="#planos">Grátis x PRO</a>
+      <a href="#android">Só no Android</a>
       <a href="#baixar">Baixar</a>
     </nav>
   </div>
@@ -174,12 +160,12 @@
 <main>
   <div class="largura hero">
     <div>
-      <span class="selo mono"><i></i>versão 0.6.0 · Windows e Android</span>
+      <span class="selo mono"><i></i>versão 0.8.0 · Windows e Android</span>
       <h1>Cole o link.<br>O NightGrab <em>pega pra você.</em></h1>
-      <p class="lead">Baixe vídeo e áudio do YouTube, do X e de outros sites, na qualidade que você escolher. Tudo na tela principal, sem menus escondidos.</p>
+      <p class="lead">Baixe vídeo e áudio do YouTube, do X e de outros sites, na qualidade que você escolher. No Android, fotos também. Tudo na tela principal, sem menus escondidos.</p>
       <div class="botoes">
         <a class="btn principal" href="#baixar">Baixar grátis</a>
-        <a class="btn" href="#pro">PRO por R$ 5,99</a>
+        <a class="btn" href="#android">O que só o Android faz</a>
       </div>
       <p class="plataformas">Feito em Rust · <span>Windows</span> e <span>Android</span></p>
     </div>
@@ -193,30 +179,31 @@
       <p class="sub">Cole o link e o NightGrab reconhece o site, mostra a prévia do vídeo e as qualidades que ele tem. Escolha MP4 ou só o áudio e pronto.</p>
       <div class="moldura janela-pc vitrine-pc">
         <div class="topo"><i></i><i></i><i></i></div>
-        <img src="imagens/pc-baixar.webp" alt="Tela Baixar do NightGrab no Windows, com a prévia de um vídeo" loading="lazy">
+        <img src="imagens/pc-limpo-baixar.webp" alt="Tela Baixar do NightGrab no Windows, com a prévia de um vídeo" loading="lazy">
       </div>
-      <div class="galeria-pc">
-        <figure>
-          <div class="moldura"><img src="imagens/pc-qualidades.webp" alt="Escolha de qualidade de 360p até Original" loading="lazy"></div>
-          <figcaption>De 360p até a qualidade original. Só aparecem as que o vídeo tem.</figcaption>
-        </figure>
-        <figure>
-          <div class="moldura"><img src="imagens/pc-pro.webp" alt="Página do NightGrab PRO comparando os planos" loading="lazy"></div>
-          <figcaption>O plano grátis resolve o dia a dia. O PRO libera o resto.</figcaption>
-        </figure>
-      </div>
+      <figure class="opcoes-pc">
+        <div class="moldura"><img src="imagens/pc-limpo-opcoes.webp" alt="Formato, qualidade e extras na tela Baixar" loading="lazy"></div>
+        <figcaption>MP4 ou só o áudio, de 360p até a qualidade original, com legendas e corte de trecho. Só aparecem as qualidades que o vídeo tem.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section>
+  <section id="android">
     <div class="largura">
-      <div class="rotulo">No celular</div>
-      <h2>O mesmo NightGrab no Android</h2>
-      <p class="sub">O app já vem com tudo dentro, sem nada para instalar à parte. Os vídeos vão para a pasta Download/NightGrab e saem direto para o WhatsApp, o Telegram ou onde você quiser.</p>
+      <div class="rotulo">Só no Android</div>
+      <h2>No celular, o NightGrab faz ainda mais</h2>
+      <p class="sub">O app já vem com tudo dentro, sem nada para instalar à parte. E tem recursos que a versão para Windows não tem.</p>
       <div class="celulares">
-        <div class="celular"><img src="imagens/celular-baixar.webp" alt="Tela Baixar no celular" loading="lazy"></div>
-        <div class="celular"><img src="imagens/celular-fila.webp" alt="Fila de downloads no celular" loading="lazy"></div>
-        <div class="celular"><img src="imagens/celular-historico.webp" alt="Histórico no celular, com o botão de compartilhar" loading="lazy"></div>
+        <div class="celular"><img src="imagens/android-fotos.webp" alt="Post do Instagram com 12 fotos pronto para baixar no celular" loading="lazy"></div>
+        <div class="celular"><img src="imagens/android-fila.webp" alt="Fila no celular com as 12 fotos salvas" loading="lazy"></div>
+        <div class="celular"><img src="imagens/android-historico.webp" alt="Histórico no celular com botões para abrir, mostrar na pasta e apagar" loading="lazy"></div>
+      </div>
+      <div class="recursos so-android">
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></div><h3>Fotos de posts</h3><p>Posts só de fotos do Instagram, X, TikTok, Reddit e Pinterest. O carrossel inteiro vem de uma vez, cada foto no tamanho original.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Conta do Instagram</h3><p>Para posts que pedem login. Você entra pela página do próprio Instagram; o app nunca vê a senha e guarda a sessão cifrada. Sair apaga tudo.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h3>Escolha a pasta</h3><p>Salve em Download/NightGrab ou em qualquer pasta que escolher no seletor do próprio Android.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg></div><h3>Compartilhar</h3><p>Mande o que baixou direto para o WhatsApp, o Telegram ou outro app, da fila ou do histórico.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h3>Direto na galeria</h3><p>Cada vídeo e foto aparece na galeria assim que termina, pronto para ver ou postar.</p></div>
       </div>
     </div>
   </section>
@@ -240,50 +227,11 @@
     </div>
   </section>
 
-  <section id="planos">
-    <div class="largura">
-      <div class="rotulo">Planos</div>
-      <h2>Grátis resolve. PRO voa.</h2>
-      <p class="sub">O essencial é grátis para sempre. O PRO custa R$ 5,99, pagamento único: licença vitalícia com 1 ano de atualizações.</p>
-      <div class="planos">
-        <div class="plano">
-          <h3>Grátis</h3>
-          <p class="desc">Para baixar o seu conteúdo de vez em quando.</p>
-          <ul>
-            <li>1 download por vez</li>
-            <li>Qualidade até 720p</li>
-            <li>MP4 e só áudio (MP3)</li>
-            <li>Todos os sites suportados</li>
-            <li class="nao">Fila em lote</li>
-            <li class="nao">Cortar trecho e legendas</li>
-          </ul>
-        </div>
-        <div class="plano pro" id="pro">
-          <h3>NightGrab <span class="tag-pro">PRO</span></h3>
-          <p class="desc">Para quem baixa todo dia.</p>
-          <ul>
-            <li>Fila em lote, vários ao mesmo tempo</li>
-            <li>Qualidade máxima e original (1080p, 4K)</li>
-            <li>Velocidade máxima, sem espera</li>
-            <li>Cortar trecho e baixar legendas</li>
-          </ul>
-          <div class="preco"><b>R$ 5,99</b><span>pagamento único · Pix ou cartão</span></div>
-          <a class="btn pro" href="https://mpago.la/2vq5vKH" target="_blank" rel="noopener">Comprar o PRO</a>
-          <ol class="passos">
-            <li>Pague pelo Mercado Pago, com Pix ou cartão.</li>
-            <li>A chave <span class="mono">NGPRO-…</span> chega no e-mail da compra em até 24 horas.</li>
-            <li>No NightGrab, vá em Configurações, cole a chave e toque em Ativar.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="baixar">
     <div class="largura">
       <div class="rotulo">Baixar</div>
       <h2>Baixe o NightGrab</h2>
-      <p class="sub">Grátis até 720p, para sempre. Para liberar o resto, é só ativar o PRO dentro do app.</p>
+      <p class="sub">Grátis e com tudo liberado: todas as qualidades, legendas, cortar trecho e vários downloads ao mesmo tempo. Sem cadastro.</p>
       <div class="downloads">
         <div class="card">
           <h3>Windows</h3>
@@ -293,7 +241,7 @@
         </div>
         <div class="card">
           <h3>Android</h3>
-          <p>Android 8 ou mais novo. Baixe o APK no celular e toque nele para instalar.</p>
+          <p>Android 8 ou mais novo. Baixe o APK no celular e toque nele para instalar. Inclui fotos e a conta do Instagram.</p>
           <a class="btn principal" href="https://github.com/alexdzindzik/nightgrab-downloads/releases/latest/download/NightGrab.apk">Baixar para Android</a>
           <p class="nota">O celular vai pedir para permitir instalar apps desta fonte (o navegador ou o app Arquivos). Permita só para instalar o NightGrab.</p>
         </div>
