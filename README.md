@@ -37,6 +37,9 @@ tem. Escolha MP4 ou só o áudio e pronto.
 
 A versão para Windows tem recursos que o celular não tem:
 
+- **Transcrever (novo):** o vídeo vem com o texto do que é falado, em `.txt` e em legenda
+  `.srt`. Usa a legenda do site; se o vídeo não tiver, o Whisper (baixado uma vez em
+  Configurações) ouve o áudio no próprio PC, sem mandar nada para a internet e de graça.
 - **Capa e sem patrocínio:** põe a capa, o título e os capítulos dentro do arquivo e corta
   os trechos de patrocinador dos vídeos do YouTube.
 - **Compatível H.264:** converte para H.264 e AAC só quando precisa, para o vídeo abrir no
